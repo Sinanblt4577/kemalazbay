@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>CreativeX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{background:#f4f6f8;color:#333}
+html{scroll-behavior:smooth}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0; width:100%;
+  background:rgba(0,0,0,0.6);
+  backdrop-filter:blur(10px);
+  color:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  z-index:1000;
+}
+nav a{
+  color:white;
+  margin-left:20px;
+  text-decoration:none;
+}
+.lang button{
+  margin-left:10px;
+  padding:5px 10px;
+  cursor:pointer;
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("https://images.unsplash.com/photo-1551434678-e076c223a692") center/cover no-repeat;
+  animation:bgMove 25s infinite alternate ease-in-out;
+  z-index:0;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.55);
+  z-index:1;
+}
+
+@keyframes bgMove{
+  0%{transform:scale(1) translateY(0);}
+  100%{transform:scale(1.2) translateY(-40px);}
+}
+
+.hero-content{
+  position:absolute;
+  top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  color:white;
+  max-width:600px;
+  z-index:2;
+}
+
+.hero-content h1{font-size:46px}
+
+.hero-content button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  background:#ff4d4d;
+  color:white;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+  padding:100px 40px;
+  text-align:center;
+}
+
+.section-desc{
+  margin:15px 0 40px;
+  color:#666;
+}
+
+/* SERVICES */
+.service-box{
+  display:flex;
+  gap:20px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.card{
+  background:white;
+  width:280px;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+}
+
+/* GALLERY */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+
+.gallery-grid img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  transition:0.3s;
+}
+
+.gallery-grid img:hover{
+  transform:scale(1.05);
+}
+
+/* CONTACT */
+.contact form{
+  max-width:400px;
+  margin:auto;
+}
+
+.contact input,
+.contact textarea{
+  width:100%;
+  padding:10px;
+  margin-bottom:15px;
+}
+
+.contact button{
+  width:100%;
+  padding:12px;
+  background:#111;
+  color:white;
+  border:none;
+  cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CreativeX</div>
+  <nav>
+    <a href="#hero" id="navHome"></a>
+    <a href="#services" id="navServices"></a>
+    <a href="#gallery" id="navGallery"></a>
+    <a href="#contact" id="navContact"></a>
+  </nav>
+  <div class="lang">
+    <button onclick="setLang('tr')">TR</button>
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('de')">DE</button>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1 id="heroTitle"></h1>
+    <p id="heroDesc"></p>
+    <button id="heroBtn"
+      onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})"></button>
+  </div>
+</section>
+
+<section id="services">
+  <h2 id="servicesTitle"></h2>
+  <p class="section-desc" id="servicesDesc"></p>
+
+  <div class="service-box">
+    <div class="card">
+      <h3 id="service1Title"></h3>
+      <p id="service1Desc"></p>
+    </div>
+    <div class="card">
+      <h3 id="service2Title"></h3>
+      <p id="service2Desc"></p>
+    </div>
+    <div class="card">
+      <h3 id="service3Title"></h3>
+      <p id="service3Desc"></p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2 id="galleryTitle"></h2>
+  <p class="section-desc" id="galleryDesc"></p>
+
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f">
+    <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a">
+    <img src="https://images.unsplash.com/photo-1558655146-d09347e92766">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 id="contactTitle"></h2>
+  <p class="section-desc" id="contactDesc"></p>
+
+  <form onsubmit="event.preventDefault();alert(text[currentLang].success)">
+    <input type="text" id="name">
+    <input type="email" id="email">
+    <textarea id="message"></textarea>
+    <button type="submit" id="sendBtn"></button>
+  </form>
+</section>
+
+<footer id="footerText"></footer>
+
+<script>
+let currentLang="tr";
+
+const text={
+tr:{
+navHome:"Ana Sayfa",
+navServices:"Hizmetler",
+navGallery:"Galeri",
+navContact:"İletişim",
+
+heroTitle:"Yaratıcı Dijital Çözümler",
+heroDesc:"Markanızı dijital dünyada öne çıkaran modern web çözümleri.",
+heroBtn:"Hizmetlerimizi Gör",
+
+servicesTitle:"Hizmetlerimiz",
+servicesDesc:"Profesyonel çözümler sunuyoruz.",
+service1Title:"Web Tasarım",
+service1Desc:"Modern ve SEO uyumlu web siteleri.",
+service2Title:"UI / UX",
+service2Desc:"Kullanıcı odaklı arayüz tasarımları.",
+service3Title:"Mobil Uyum",
+service3Desc:"Tüm cihazlarda kusursuz deneyim.",
+
+galleryTitle:"Galeri",
+galleryDesc:"Projelerimizden örnekler.",
+
+contactTitle:"İletişim",
+contactDesc:"Bizimle iletişime geçin.",
+name:"Ad Soyad",
+email:"E-posta",
+message:"Mesajınız",
+sendBtn:"Gönder",
+footer:"© 2026 CreativeX",
+success:"Mesaj gönderildi!"
+},
+
+en:{
+navHome:"Home",
+navServices:"Services",
+navGallery:"Gallery",
+navContact:"Contact",
+
+heroTitle:"Creative Digital Solutions",
+heroDesc:"Modern web solutions that elevate your brand.",
+heroBtn:"View Services",
+
+servicesTitle:"Our Services",
+servicesDesc:"Professional digital solutions.",
+service1Title:"Web Design",
+service1Desc:"Modern SEO friendly websites.",
+service2Title:"UI / UX",
+service2Desc:"User-centered interfaces.",
+service3Title:"Mobile Friendly",
+service3Desc:"Perfect on all devices.",
+
+galleryTitle:"Gallery",
+galleryDesc:"Our projects.",
+
+contactTitle:"Contact",
+contactDesc:"Get in touch.",
+name:"Full Name",
+email:"Email Address",
+message:"Your Message",
+sendBtn:"Send",
+footer:"© 2026 CreativeX",
+success:"Message sent!"
+},
+
+de:{
+navHome:"Startseite",
+navServices:"Dienstleistungen",
+navGallery:"Galerie",
+navContact:"Kontakt",
+
+heroTitle:"Kreative Digitale Lösungen",
+heroDesc:"Moderne Weblösungen für Ihre Marke.",
+heroBtn:"Unsere Dienste ansehen",
+
+servicesTitle:"Unsere Dienstleistungen",
+servicesDesc:"Professionelle digitale Lösungen.",
+service1Title:"Webdesign",
+service1Desc:"Moderne SEO-freundliche Websites.",
+service2Title:"UI / UX",
+service2Desc:"Benutzerorientierte Interfaces.",
+service3Title:"Mobilfreundlich",
+service3Desc:"Perfekt auf allen Geräten.",
+
+galleryTitle:"Galerie",
+galleryDesc:"Unsere Projekte.",
+
+contactTitle:"Kontakt",
+contactDesc:"Kontaktieren Sie uns.",
+name:"Vollständiger Name",
+email:"E-Mail Adresse",
+message:"Ihre Nachricht",
+sendBtn:"Senden",
+footer:"© 2026 CreativeX",
+success:"Nachricht gesendet!"
+}
+};
+
+function setLang(lang){
+currentLang=lang;
+localStorage.setItem("lang",lang);
+
+for(let key in text[lang]){
+if(document.getElementById(key))
+document.getElementById(key).innerText=text[lang][key];
+}
+
+document.getElementById("name").placeholder=text[lang].name;
+document.getElementById("email").placeholder=text[lang].email;
+document.getElementById("message").placeholder=text[lang].message;
+}
+
+setLang(localStorage.getItem("lang")||"tr");
+</script>
+
+</body>
+</html>
